@@ -3,26 +3,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Store & Fault Portal</title>
+  <title>Titanc — Pre-Order & Support</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <main class="container">
-    <h1>Storefront</h1>
+    <h1>Titanc</h1>
 
     <section id="catalog" class="grid"></section>
 
     <section class="card">
-      <h2>Cart / Pre-Order Checkout</h2>
+      <h2>Pre-Order Checkout</h2>
       <ul id="cart-list"></ul>
       <form id="order-form">
         <input name="customerName" placeholder="Your name" required />
         <input name="email" type="email" placeholder="Email for receipt" required />
         <select name="orderType">
-          <option value="buy">Buy (In Stock)</option>
           <option value="preorder">Pre-Order</option>
         </select>
-        <button type="submit">Submit Order</button>
+        <button type="submit">Submit Pre-Order</button>
       </form>
       <p id="order-status"></p>
     </section>
@@ -31,7 +30,7 @@
       <h2>Report a Fault</h2>
       <form id="fault-form">
         <input name="orderId" placeholder="Order or serial number" required />
-        <input name="product" placeholder="Affected product" required />
+        <input name="product" value="Titanc" required />
         <textarea name="details" placeholder="Describe the issue..." required></textarea>
         <button type="submit">Send Fault Report</button>
       </form>
