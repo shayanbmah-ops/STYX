@@ -1,8 +1,7 @@
 const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1583537391468281948/xV7P1yXcRX-9tMZw2-L22psPg_2a66wGuLvEmKeSlmhVQzdzxv-2XNHlMFRUwT3DncAT";
 
 const products = [
-  { id: "p1", name: "Widget Pro", price: 49, status: "in_stock" },
-  { id: "p2", name: "Widget Gen 2", price: 79, status: "preorder" }
+  { id: "titanc", name: "Titanc", price: 49, status: "preorder" }
 ];
 
 const cart = [];
@@ -13,10 +12,8 @@ function renderCatalog() {
   catalogEl.innerHTML = products.map(p => `
     <div class="card">
       <h3>${p.name}</h3>
-      <p>$${p.price} — ${p.status === "preorder" ? "Pre-Order" : "In Stock"}</p>
-      <button onclick="addToCart('${p.id}')">
-        ${p.status === "preorder" ? "Add Pre-Order" : "Add to Cart"}
-      </button>
+      <p>$${p.price} — Pre-Order</p>
+      <button onclick="addToCart('${p.id}')">Add Pre-Order</button>
     </div>
   `).join("");
 }
@@ -37,10 +34,10 @@ document.getElementById("order-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const fd = new FormData(e.target);
   const data = Object.fromEntries(fd.entries());
-  const itemsText = cart.length ? cart.map(i => `${i.name} ($${i.price})`).join(", ") : "None selected";
+  const itemsText = cart.length ? cart.map(i => `${i.name} ($${i.price})`).join(", ") : "Titanc Pre-Order";
 
   const message = {
-    content: `🛒 **New ${data.orderType.toUpperCase()}**\n**Name:** ${data.customerName}\n**Email:** ${data.email}\n**Items:** ${itemsText}`
+    content: `🛒 **New PRE-ORDER**\n**Name:** ${data.customerName}\n**Email:** ${data.email}\n**Items:** ${itemsText}`
   };
 
   const res = await fetch(DISCORD_WEBHOOK_URL, {
@@ -50,7 +47,7 @@ document.getElementById("order-form").addEventListener("submit", async (e) => {
   });
 
   document.getElementById("order-status").textContent =
-    res.ok ? `Submitted ${data.orderType}! We will contact you soon.` : "Submission failed.";
+    res.ok ? "Pre-order submitted! We will contact you soon." : "Submission failed.";
 });
 
 document.getElementById("fault-form").addEventListener("submit", async (e) => {
