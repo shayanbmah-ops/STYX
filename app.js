@@ -1,7 +1,7 @@
 const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1583537391468281948/xV7P1yXcRX-9tMZw2-L22psPg_2a66wGuLvEmKeSlmhVQzdzxv-2XNHlMFRUwT3DncAT";
 
 const products = [
-  { id: "titanc", name: "Titanc", price: 49, status: "preorder" }
+  { id: "titanc", name: "Titanc", price: 150, status: "preorder" }
 ];
 
 const cart = [];
@@ -34,7 +34,7 @@ document.getElementById("order-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const fd = new FormData(e.target);
   const data = Object.fromEntries(fd.entries());
-  const itemsText = cart.length ? cart.map(i => `${i.name} ($${i.price})`).join(", ") : "Titanc Pre-Order";
+  const itemsText = cart.length ? cart.map(i => `${i.name} ($${i.price})`).join(", ") : "Titanc ($150) Pre-Order";
 
   const message = {
     content: `🛒 **New PRE-ORDER**\n**Name:** ${data.customerName}\n**Email:** ${data.email}\n**Items:** ${itemsText}`
